@@ -1,0 +1,116 @@
+{
+  "roles": [
+    {
+      "code": "SUPER_ADMIN",
+      "name": "Super Administrator",
+      "is_readonly": false
+    },
+    {
+      "code": "ADMIN",
+      "name": "Admin Kantor",
+      "is_readonly": false
+    },
+    {
+      "code": "DIRECTOR",
+      "name": "Direktur / Manajemen",
+      "is_readonly": true
+    }
+  ],
+  "permissions": [
+    "view",
+    "create",
+    "update",
+    "archive",
+    "approve",
+    "export",
+    "manage_users",
+    "manage_settings",
+    "view_sensitive_hr"
+  ],
+  "default_coa": [
+    {
+      "code": "1101",
+      "name": "Kas Kantor",
+      "type": "ASSET",
+      "normal_balance": "DEBIT",
+      "is_fund_source": true
+    },
+    {
+      "code": "1102",
+      "name": "Rekening Bank Perusahaan",
+      "type": "ASSET",
+      "normal_balance": "DEBIT",
+      "is_fund_source": true
+    },
+    {
+      "code": "1103",
+      "name": "Kas Proyek",
+      "type": "ASSET",
+      "normal_balance": "DEBIT",
+      "is_fund_source": true
+    },
+    {
+      "code": "1201",
+      "name": "Piutang Usaha",
+      "type": "ASSET",
+      "normal_balance": "DEBIT",
+      "is_fund_source": false
+    },
+    {
+      "code": "1301",
+      "name": "Persediaan Material",
+      "type": "ASSET",
+      "normal_balance": "DEBIT",
+      "is_fund_source": false
+    },
+    {
+      "code": "2101",
+      "name": "Hutang Usaha / Vendor",
+      "type": "LIABILITY",
+      "normal_balance": "CREDIT",
+      "is_fund_source": false
+    },
+    {
+      "code": "2102",
+      "name": "Kewajiban Payroll / Upah",
+      "type": "LIABILITY",
+      "normal_balance": "CREDIT",
+      "is_fund_source": false
+    },
+    {
+      "code": "3101",
+      "name": "Modal Disetor",
+      "type": "EQUITY",
+      "normal_balance": "CREDIT",
+      "is_fund_source": false
+    },
+    {
+      "code": "4101",
+      "name": "Pendapatan Kontrak Proyek",
+      "type": "REVENUE",
+      "normal_balance": "CREDIT",
+      "is_fund_source": false
+    },
+    {
+      "code": "5101",
+      "name": "Beban Langsung Proyek",
+      "type": "EXPENSE",
+      "normal_balance": "DEBIT",
+      "is_fund_source": false
+    },
+    {
+      "code": "5102",
+      "name": "Beban Upah & Payroll",
+      "type": "EXPENSE",
+      "normal_balance": "DEBIT",
+      "is_fund_source": false
+    },
+    {
+      "code": "5201",
+      "name": "Beban Operasional Kantor",
+      "type": "EXPENSE",
+      "normal_balance": "DEBIT",
+      "is_fund_source": false
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SSP Management System — PT Sirla Sirli Puteri</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <!-- Firebase App & Auth Compat SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+</head>
+<body>
+  <!-- Layar Login -->
+  <div id="login-screen" class="auth-wrapper">
+    <div class="auth-card">
+      <h2>SSP Management System</h2>
+      <p>PT Sirla Sirli Puteri — Portal Internal</p>
+      <div id="login-error" class="alert-error hidden"></div>
+      <form id="login-form">
+        <div class="form-group">
+          <label>Email Perusahaan</label>
+          <input type="email" id="login-email" placeholder="nama@sirlasirliputeri.co.id" required>
+        </div>
+        <div class="form-group">
+          <label>Kata Sandi</label>
+          <input type="password" id="login-password" placeholder="••••••••" required>
+        </div>
+        <button type="submit" id="login-submit-btn" class="btn btn-primary" style="width:100%">Masuk ke Sistem</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Overlay Sinkronisasi Awal -->
+  <div id="sync-overlay" class="sync-overlay hidden">
+    <div class="spinner"></div>
+    <h3>Menyinkronkan Data Perusahaan...</h3>
+    <p style="color:#cbd5e1;font-size:14px;margin-top:6px">Mengunduh seluruh modul ke cache lokal browser agar navigasi berjalan instan.</p>
+  </div>
+
+  <!-- Kerangka Utama Aplikasi -->
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <strong>SSP SYSTEM</strong>
+        <small>PT Sirla Sirli Puteri</small>
+      </div>
+      <nav id="sidebar-nav" class="sidebar-nav"></nav>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="search-box">
+          <input type="text" placeholder="Cari proyek, invoice, atau karyawan (instan)..." oninput="Router.handleGlobalSearch(this.value)">
+          <div id="global-search-results" class="search-results hidden"></div>
+        </div>
+
+        <div class="topbar-right">
+          <small id="last-sync-label" class="muted"></small>
+          <button id="btn-sync-now" class="btn btn-sm btn-secondary" onclick="AuthController.triggerManualSync(false)">Sinkronkan</button>
+          <div class="user-pill">
+            <strong id="topbar-user-name">-</strong>
+            <small id="topbar-user-role">-</small>
+          </div>
+          <button class="btn btn-sm btn-secondary" onclick="AuthController.logout()">Keluar</button>
+        </div>
+      </header>
+
+      <main id="main-view" class="content-body"></main>
+    </div>
+  </div>
+
+  <!-- Modal Dinamis -->
+  <div id="app-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modal-title">Form</h3>
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi -->
+  <div id="toast-box" class="toast hidden"></div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/db-local.js"></script>
+  <script src="assets/js/api-client.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/router.js"></script>
+  <script src="assets/js/modules-dashboard-project.js"></script>
+  <script src="assets/js/modules-finance-hr.js"></script>
+  <script src="assets/js/modules-ops-docs.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      AuthController.init();
+    });
+  </script>
+</body>
+</html>
