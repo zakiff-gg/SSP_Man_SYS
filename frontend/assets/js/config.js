@@ -5,13 +5,13 @@
 window.SSP_CONFIG = {
   APP_NAME: 'SSP Management System',
   COMPANY_NAME: 'PT Sirla Sirli Puteri',
-  APPS_SCRIPT_URL: 'https://script.google.com/macros/s/GANTI_DENGAN_DEPLOYMENT_ID_ANDA/exec',
+  APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbzwZC8-gUyCrU63tZrPZ5cnz78Nww1yP9B80cXv-EyPSyKAiz-ferKLtqi9wXjwqBAq/exec',
   FIREBASE_CONFIG: {
-    apiKey: 'GANTI_API_KEY',
-    authDomain: 'GANTI_PROJECT_ID.firebaseapp.com',
-    projectId: 'GANTI_PROJECT_ID',
-    storageBucket: 'GANTI_PROJECT_ID.appspot.com',
-    messagingSenderId: 'GANTI_SENDER_ID',
-    appId: 'GANTI_APP_ID'
+    apiKey: 'AIzaSyDVqwYzRVGZI39cWm2E6RYIJtapuGcn8qw',
+    authDomain: 'ssp-mgmt-dev.firebaseapp.com',
+    projectId: 'ssp-mgmt-dev',
+    storageBucket: 'ssp-mgmt-dev.firebasestorage.app',
+    messagingSenderId: '908655858017',
+    appId: '1:908655858017:web:dcb266f8fa3e0534cb7520'
   }
 };
